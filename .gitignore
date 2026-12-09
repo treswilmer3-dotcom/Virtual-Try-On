@@ -1,0 +1,38 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# MediaPipe (generado por npm run setup:mediapipe)
+public/mediapipe/
+public/models/
+
+# Entorno, secretos y temporales
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+coverage
+*.tmp
+*.bak
+.claude/
