@@ -19,6 +19,7 @@ export default function FaceCamera() {
   const detenerRef = useRef<(() => void) | null>(null)
   const overlayRef = useRef<OverlayMontura | null>(null)
   const mallaRef = useRef(true)
+  const colorRef = useRef(COLORES[0].hex)
   const [estado, setEstado] = useState<Estado>('inicial')
   const [mensaje, setMensaje] = useState('')
   const [rostros, setRostros] = useState(0)
@@ -31,6 +32,7 @@ export default function FaceCamera() {
 
   useEffect(() => () => detenerRef.current?.(), [])
   useEffect(() => {
+    colorRef.current = color
     overlayRef.current?.setColor(color)
   }, [color])
   useEffect(() => {
@@ -44,7 +46,7 @@ export default function FaceCamera() {
   useEffect(() => {
     const m = catalogo.find((x) => x.id === monturaId) ?? null
     monturaRef.current = m
-    if (m) overlayRef.current?.cargar(m).then(() => overlayRef.current?.setColor(color)).catch((e) => setMensaje(String(e)))
+    if (m) overlayRef.current?.cargar(m).then(() => overlayRef.current?.setColor(colorRef.current)).catch((e) => setMensaje(String(e)))
   }, [monturaId, catalogo])
   useEffect(() => {
     mallaRef.current = malla
