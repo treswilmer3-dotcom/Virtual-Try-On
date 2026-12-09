@@ -8,6 +8,9 @@ import { urlModelo, type Montura } from './catalogo'
 const FOV_VERTICAL = 63 // supuesto; calibrar con la cámara real
 const DISTANCIA_OJOS_CM = 9 // comisuras externas (landmarks 33 y 263)
 const AVANCE_CM = 1.5 // la montura queda por delante de las comisuras
+// Cabeza aproximada (cm, respecto al plano de los lentes): oculta las patillas del lado lejano.
+const CABEZA_RADIOS = { x: 7, y: 9.5, z: 9 }
+const CABEZA_CENTRO = { x: 0, y: -1.5, z: -9.4 }
 
 function liberar(obj: THREE.Object3D) {
   obj.traverse((o) => {
@@ -56,6 +59,14 @@ export class OverlayMontura {
     const luz = new THREE.DirectionalLight(0xffffff, 1.5)
     luz.position.set(0, 20, 30)
     this.scene.add(luz)
+    const cabeza = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 32, 24),
+      new THREE.MeshBasicMaterial({ colorWrite: false }),
+    )
+    cabeza.scale.set(CABEZA_RADIOS.x, CABEZA_RADIOS.y, CABEZA_RADIOS.z)
+    cabeza.position.set(CABEZA_CENTRO.x, CABEZA_CENTRO.y, CABEZA_CENTRO.z)
+    cabeza.renderOrder = -1
+    this.soporte.add(cabeza)
     this.soporte.visible = false
     this.scene.add(this.soporte)
   }
