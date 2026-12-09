@@ -5,7 +5,7 @@
     "nombre": "Sunglasses Khronos",
     "tipo": "glb",
     "archivo": "modelos/SunglassesKhronos.glb",
-    "anchoCm": 14.5,
-    "offset": { "x": 0, "y": 0, "z": 0 }
+    "anchoCm": 13.8,
+    "offset": { "x": 0, "y": -1.5, "z": 0 }
   }
 ]
