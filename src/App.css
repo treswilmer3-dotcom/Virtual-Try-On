@@ -11,3 +11,6 @@ h1 { font-size: 1.4rem; margin: 0 0 1rem; }
 .colores { display: flex; gap: .6rem; margin-top: .75rem; }
 .colores button { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 2px solid #fff3; cursor: pointer; }
 .colores button.sel { border-color: #fff; }
+.monturas { display: flex; gap: .6rem; margin-top: .75rem; flex-wrap: wrap; }
+.monturas button { padding: .45rem .9rem; border-radius: 8px; border: 1px solid #fff3; background: #1e232b; color: #eef1f5; cursor: pointer; }
+.monturas button.sel { border-color: #2999F5; background: #0869CE33; }

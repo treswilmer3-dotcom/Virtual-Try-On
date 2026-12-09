@@ -1,0 +1,11 @@
+[
+  { "id": "clasica", "nombre": "Clásica (prueba)", "tipo": "procedural", "anchoCm": 14 },
+  {
+    "id": "sunglasses-khronos",
+    "nombre": "Sunglasses Khronos",
+    "tipo": "glb",
+    "archivo": "modelos/SunglassesKhronos.glb",
+    "anchoCm": 14.5,
+    "offset": { "x": 0, "y": 0, "z": 0 }
+  }
+]

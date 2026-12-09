@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { DrawingUtils, FaceLandmarker, FilesetResolver } from '@mediapipe/tasks-vision'
 import { OverlayMontura } from '../three/overlay'
+import { cargarCatalogo, type Montura } from '../three/catalogo'
 
 type Estado = 'inicial' | 'cargando' | 'activo' | 'error'
 
@@ -24,11 +25,27 @@ export default function FaceCamera() {
   const [fps, setFps] = useState(0)
   const [color, setColor] = useState(COLORES[0].hex)
   const [malla, setMalla] = useState(true)
+  const [catalogo, setCatalogo] = useState<Montura[]>([])
+  const [monturaId, setMonturaId] = useState('')
+  const monturaRef = useRef<Montura | null>(null)
 
   useEffect(() => () => detenerRef.current?.(), [])
   useEffect(() => {
     overlayRef.current?.setColor(color)
   }, [color])
+  useEffect(() => {
+    cargarCatalogo()
+      .then((c) => {
+        setCatalogo(c)
+        if (c[0]) setMonturaId(c[0].id)
+      })
+      .catch((e) => setMensaje(String(e)))
+  }, [])
+  useEffect(() => {
+    const m = catalogo.find((x) => x.id === monturaId) ?? null
+    monturaRef.current = m
+    if (m) overlayRef.current?.cargar(m).then(() => overlayRef.current?.setColor(color)).catch((e) => setMensaje(String(e)))
+  }, [monturaId, catalogo])
   useEffect(() => {
     mallaRef.current = malla
   }, [malla])
@@ -73,8 +90,10 @@ export default function FaceCamera() {
       if (!activo) return
 
       overlay = new OverlayMontura(canvas3dRef.current!)
-      overlay.setColor(color)
       overlayRef.current = overlay
+      if (monturaRef.current) await overlay.cargar(monturaRef.current)
+      overlay.setColor(color)
+      if (!activo) return
 
       const canvas = canvasRef.current!
       const ctx = canvas.getContext('2d')!
@@ -168,6 +187,14 @@ export default function FaceCamera() {
           <input type="checkbox" checked={malla} onChange={(e) => setMalla(e.target.checked)} /> Malla
         </label>
       </div>
+      <div className="monturas">
+        {catalogo.map((m) => (
+          <button key={m.id} className={m.id === monturaId ? 'sel' : ''} onClick={() => setMonturaId(m.id)}>
+            {m.nombre}
+          </button>
+        ))}
+      </div>
+      {catalogo.find((m) => m.id === monturaId)?.tipo === 'procedural' && (
       <div className="colores">
         {COLORES.map((c) => (
           <button
@@ -180,6 +207,7 @@ export default function FaceCamera() {
           />
         ))}
       </div>
+      )}
       {mensaje && <p className="error">{mensaje}</p>}
       <p className="nota">La imagen se procesa solo en tu equipo; no se envía ni se guarda.</p>
     </section>
